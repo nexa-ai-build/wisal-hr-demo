@@ -55,13 +55,34 @@ footer.foot{margin-top:16px;color:var(--muted);font-size:12.5px;line-height:1.8}
 .toast{position:fixed;inset-inline:0;bottom:18px;margin:auto;width:fit-content;max-width:92vw;background:#1d1509;border:1px solid var(--gold);color:var(--gold-2);padding:12px 18px;border-radius:999px;font-size:13.5px;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none;z-index:99}
 .toast.on{opacity:1;transform:none}
 @media (max-width:679px){.tabs{flex-wrap:wrap;overflow:visible}.tabs button{padding:10px 14px;font-size:12.5px}}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.m-nav{display:none}
+@media (max-width:679px){
+  .pixel-surface{overflow:hidden;aspect-ratio:780/698}
+  .pixel-stage{position:absolute;top:-8.4986%;left:0;width:100%}
+  .m-nav{display:flex;align-items:center;background:#030303}
+  .m-top{gap:6px;padding:6px 10px 8px;border-bottom:1px solid #3a2c1c}
+  .m-brand{display:flex;align-items:center;gap:7px;margin-inline-end:auto;color:#f0c87e;font-size:12.5px;letter-spacing:.08em;font-weight:800}
+  .m-brand b{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:linear-gradient(140deg,#3a2410,#140d06);border:1px solid #3a2c1c;font-size:14px}
+  .m-dock{justify-content:space-around;gap:2px;padding:6px 4px 8px;border-top:1px solid #3a2c1c}
+  .m-btn{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:44px;min-width:0;border:0;background:transparent;color:#d8a44a;padding:4px 2px;border-radius:12px;cursor:pointer;font:inherit}
+  .m-btn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .m-btn span{font-size:9.5px;line-height:1;color:#a2917a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .m-btn:active,.m-btn:focus-visible{background:#150e07;outline:none}
+}
 @media (max-width:420px){.wrap{padding:12px 10px 36px}.metric strong{font-size:23px}}
 </style>
 </head>
 <body class="ref-layout">
 <main class="ref-main">
   <div id="home">
+    <nav class="m-nav m-top" aria-label="التنقل الرئيسي">
+      <span class="m-brand"><b>W</b>WISAL</span>
+      <button type="button" class="m-btn" data-go="home" aria-label="الرئيسية"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 10.6 12 3l9 7.6V21h-6.2v-6.2H9.2V21H3z"/></svg></button><button type="button" class="m-btn" data-go="people" aria-label="الأدوات"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7.4" height="7.4" rx="1.6"/><rect x="13.6" y="3" width="7.4" height="7.4" rx="1.6"/><rect x="3" y="13.6" width="7.4" height="7.4" rx="1.6"/><rect x="13.6" y="13.6" width="7.4" height="7.4" rx="1.6"/></svg></button><button type="button" class="m-btn" data-soon="1" aria-label="المكتبة"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.2A2.2 2.2 0 0 1 6.2 3H11v18H6.2A2.2 2.2 0 0 0 4 23z"/><path d="M20 5.2A2.2 2.2 0 0 0 17.8 3H13v18h4.8A2.2 2.2 0 0 1 20 23z"/></svg></button><button type="button" class="m-btn" data-soon="1" aria-label="المساعد"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5 14.3 9 21 11.3 14.3 13.6 12 20.1 9.7 13.6 3 11.3 9.7 9z"/></svg></button><button type="button" class="m-btn" data-go="dash" aria-label="الملف الشخصي"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4.2 21c.6-4 3.9-6.2 7.8-6.2S19.2 17 19.8 21"/></svg></button>
+    </nav>
     <section class="pixel-surface" aria-label="WISAL HR">
+     <div class="pixel-stage">
       <picture>
         <source media="(max-width:679px)" srcset="pixel-phone.webp">
         <img class="pixel-image" src="pixel-desktop.webp" width="719" height="776" alt="وصال HR">
@@ -96,7 +117,11 @@ footer.foot{margin-top:16px;color:var(--muted);font-size:12.5px;line-height:1.8}
       <button type="button" class="pixel-hit pixel-dock-2" data-soon="1" aria-label="المكتبة"><span class="sr-only">المكتبة</span></button>
       <button type="button" class="pixel-hit pixel-dock-3" data-soon="1" aria-label="الإشعارات"><span class="sr-only">الإشعارات</span></button>
       <button type="button" class="pixel-hit pixel-dock-4" data-soon="1" aria-label="المساعدة"><span class="sr-only">المساعدة</span></button>
+     </div>
     </section>
+    <nav class="m-nav m-dock" aria-label="التنقل السفلي">
+      <button type="button" class="m-btn" data-go="home" aria-label="الرئيسية"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 10.6 12 3l9 7.6V21h-6.2v-6.2H9.2V21H3z"/></svg><span>الرئيسية</span></button><button type="button" class="m-btn" data-soon="1" aria-label="المحادثة"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4.8h16v11.4H9.6L4 20.6z"/></svg><span>المحادثة</span></button><button type="button" class="m-btn" data-soon="1" aria-label="المكتبة"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.2A2.2 2.2 0 0 1 6.2 3H11v18H6.2A2.2 2.2 0 0 0 4 23z"/><path d="M20 5.2A2.2 2.2 0 0 0 17.8 3H13v18h4.8A2.2 2.2 0 0 1 20 23z"/></svg><span>المكتبة</span></button><button type="button" class="m-btn" data-soon="1" aria-label="الإشعارات"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.2a5.2 5.2 0 0 0-5.2 5.2v4.1L4.6 16h14.8l-2.2-3.5V8.4A5.2 5.2 0 0 0 12 3.2z"/><path d="M9.8 18.4a2.2 2.2 0 0 0 4.4 0"/></svg><span>الإشعارات</span></button><button type="button" class="m-btn" data-soon="1" aria-label="المساعدة"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.6"/><path d="M9.4 9.6a2.6 2.6 0 1 1 3.7 2.4c-.8.4-1.1 1-1.1 1.8"/><circle cx="12" cy="17" r="1"/></svg><span>المساعدة</span></button>
+    </nav>
     <p class="trialNote" id="homeNote">نسخة تجريبية — اضغط أي زر في الصورة، والبيانات تتحفظ في متصفحك أنت فقط.</p>
   </div>
 
@@ -149,7 +174,7 @@ footer.foot{margin-top:16px;color:var(--muted);font-size:12.5px;line-height:1.8}
       no:'رقم الموظف',activeState:'نشط',who:'الموظف',checkIn:'تسجيل حضور',checkOut:'تسجيل انصراف',timeNote:'الوقت من جهازك، والوردية الافتراضية ٩:٠٠ صباحًا بسماح ١٠ دقائق.',startTime:'البداية',endTime:'النهاية',lateMin:'دقائق تأخير',
       kind:'نوع الإجازة',from:'من',to:'إلى',request:'تقديم الطلب',approve:'موافقة',reject:'رفض',pendingS:'معلقة',approved:'مقبولة',rejected:'مرفوضة',leaveNote:'الرصيد غير محسوب في هذه التجربة؛ الطلب يُسجّل ويُعتمد فقط.',leaves:'الطلبات',
       payNote:'أرقام توضيحية من بياناتك أنت. لا ضرائب ولا تأمينات ولا صرف فعلي.',save:'حفظ الراتب',netShort:'الصافي',
-      reset:'مسح كل بيانات التجربة',resetDone:'تم مسح البيانات.',need:'أكمل الحقول المطلوبة أولًا.',saved:'تم الحفظ في هذا المتصفح.',denied:'هذا الدور لا يملك هذه الصلاحية في المحاكاة.',added:'تمت الإضافة.',decided:'تم تسجيل القرار.',soon:'هذه الشاشة مش ضمن التجربة التجريبية الحالية.',
+      reset:'مسح كل بيانات التجربة',resetDone:'تم مسح البيانات.',need:'أكمل الحقول المطلوبة أولًا.',saved:'تم الحفظ في هذا المتصفح.',denied:'هذا الدور لا يملك هذه الصلاحية في المحاكاة.',added:'تمت الإضافة.',decided:'تم تسجيل القرار.',soon:'الشاشة دي مش ضمن النسخة التجريبية.',
       foot:'نسخة تجريبية للعرض فقط: البيانات محفوظة في متصفحك أنت (localStorage)، وتُمسح بمسح بيانات الموقع، ولا تُرسل لأي خادم. النظام الكامل يعمل على Node.js وPostgreSQL في نسخة منفصلة.',
       contracts:{permanent:'دائم',fixed:'محدد المدة',part_time:'دوام جزئي',contractor:'متعاقد',internship:'تدريب'},
       kinds:{annual:'سنوية',sick:'مرضية',emergency:'طارئة',unpaid:'بدون راتب'},
