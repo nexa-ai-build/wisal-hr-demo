@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>WISAL HR — نسخة تجريبية</title>
+<link rel="stylesheet" href="pixel.css">
+<style>
+:root{--bg:#0a0705;--card:#151009;--line:#3a2c1c;--gold:#d8a44a;--gold-2:#f0c87e;--ink:#f6efe2;--muted:#a2917a;--ok:#8fd6a0;--bad:#f0a48a}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#030303;color:var(--ink);font-family:"Cairo","Segoe UI",Tahoma,system-ui,sans-serif}
+body.ref-layout{background:#030303}
+.ref-main{margin:0;padding:0;max-width:none;width:100%}
+.trialNote{margin:0;padding:10px 14px 16px;text-align:center;color:var(--muted);font-size:12.5px;background:#030303}
+.wrap{max-width:1040px;margin:0 auto;padding:16px 14px 44px;background:radial-gradient(1200px 600px at 80% -10%,#2a1a08 0%,#0a0705 62%);min-height:100dvh}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 2px 12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.06em;color:var(--gold-2);font-size:17px}
+.brand .mark{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:linear-gradient(140deg,#3a2410,#140d06);border:1px solid var(--line);color:var(--gold-2);font-size:19px;font-family:Georgia,serif}
+.badge{border:1px solid var(--gold);border-radius:999px;padding:6px 13px;font-size:12px;color:var(--gold-2);background:linear-gradient(140deg,#2a1c0c,#120d07);white-space:nowrap}
+h1{font-size:clamp(20px,4vw,30px);margin:4px 0 6px;line-height:1.3}
+.lead{margin:0 0 14px;color:var(--muted);font-size:14.5px;line-height:1.7;max-width:62ch}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 12px}
+.panel h2{margin:0 0 10px;font-size:16px;color:var(--gold-2)}
+.panel h3{margin:0 0 8px;font-size:14px;color:var(--gold-2)}
+.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.field{display:flex;flex-direction:column;gap:6px;flex:1 1 190px;font-size:13px;color:var(--muted)}
+input,select{min-height:46px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#0b0805;color:var(--ink);font:inherit;width:100%}
+input:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;width:fit-content}
+.seg button{border:0;background:#0b0805;color:var(--ink);padding:11px 18px;font:inherit;font-size:13px;cursor:pointer;min-height:44px}
+.seg button.on{background:var(--gold);color:#1a1206;font-weight:800}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;margin:0 0 12px;scrollbar-width:thin}
+.tabs button{flex:0 0 auto;border:1px solid var(--line);background:#0b0805;color:var(--ink);border-radius:999px;padding:11px 18px;font:inherit;font-size:13px;cursor:pointer;min-height:44px}
+.tabs button.on{background:var(--gold);border-color:var(--gold);color:#1a1206;font-weight:800}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:10px}
+.metric{display:flex;flex-direction:column;gap:4px;padding:14px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(160deg,#1d1509,#0e0a06)}
+.metric span{font-size:12.5px;color:var(--muted)}
+.metric strong{font-size:27px;color:var(--gold-2);font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:12px}
+.sub{background:#100b06;border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{border-radius:12px;border:1px solid var(--line);background:#1a1209;color:var(--ink);padding:11px 18px;font:inherit;font-size:14px;cursor:pointer;min-height:46px}
+.btn.primary{background:linear-gradient(140deg,#e6b45c,#c8912f);border-color:#e6b45c;color:#1a1206;font-weight:800}
+.btn.ghost{background:transparent}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.list li{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#0e0a06;display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:14px;flex-wrap:wrap}
+.list .meta{color:var(--muted);font-size:12.5px}
+.pill{font-size:12px;border-radius:999px;padding:4px 10px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.pill.ok{color:var(--ok);border-color:#2f5a3a}.pill.bad{color:var(--bad);border-color:#5a342f}.pill.wait{color:var(--gold-2);border-color:#5a4526}
+.small{color:var(--muted);font-size:12.5px;margin:0}
+.note{min-height:22px;color:var(--ok);font-size:13px}
+.empty{color:var(--muted);font-size:14px;border:1px dashed var(--line);border-radius:12px;padding:14px;text-align:center;list-style:none}
+footer.foot{margin-top:16px;color:var(--muted);font-size:12.5px;line-height:1.8}
+.toast{position:fixed;inset-inline:0;bottom:18px;margin:auto;width:fit-content;max-width:92vw;background:#1d1509;border:1px solid var(--gold);color:var(--gold-2);padding:12px 18px;border-radius:999px;font-size:13.5px;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none;z-index:99}
+.toast.on{opacity:1;transform:none}
+@media (max-width:679px){.tabs{flex-wrap:wrap;overflow:visible}.tabs button{padding:10px 14px;font-size:12.5px}}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.m-nav{display:none}
+@media (max-width:679px){
+  .pixel-surface{overflow:hidden;aspect-ratio:780/698}
+  .pixel-stage{position:absolute;top:-8.4986%;left:0;width:100%}
+  .m-nav{display:flex;align-items:center;background:#030303}
+  .m-top{gap:6px;padding:6px 10px 8px;border-bottom:1px solid #3a2c1c}
+  .m-brand{display:flex;align-items:center;gap:7px;margin-inline-end:auto;color:#f0c87e;font-size:12.5px;letter-spacing:.08em;font-weight:800}
+  .m-brand b{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:linear-gradient(140deg,#3a2410,#140d06);border:1px solid #3a2c1c;font-size:14px}
+  .m-dock{justify-content:space-around;gap:2px;padding:6px 4px 8px;border-top:1px solid #3a2c1c}
+  .m-btn{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:44px;min-width:0;border:0;background:transparent;color:#d8a44a;padding:4px 2px;border-radius:12px;cursor:pointer;font:inherit}
+  .m-btn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .m-btn span{font-size:9.5px;line-height:1;color:#a2917a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .m-btn:active,.m-btn:focus-visible{background:#150e07;outline:none}
+}
+@media (max-width:420px){.wrap{padding:12px 10px 36px}.metric strong{font-size:23px}}
+
+  /* ---------- ornate interior, matched to the mockup ---------- */
+  :root{--g1:#F5D27A;--g2:#C9A227;--line:rgba(201,162,39,.38);--soft:rgba(201,162,39,.16);--muted:#B8A98C}
+  body{background:radial-gradient(900px 420px at 50% -120px,rgba(201,162,39,.10),transparent 65%),#030303;font-family:'Cairo','Segoe UI',Tahoma,system-ui,sans-serif}
+  .wrap{background:transparent;max-width:1060px}
+  header.top{border-bottom:1px solid var(--soft);padding-bottom:12px}
+  .brand{color:var(--g1);font-weight:900;letter-spacing:.05em}
+  .brand .mark{background:linear-gradient(150deg,#3a2410,#0b0703);border:1px solid var(--line);color:var(--g1);box-shadow:0 0 18px rgba(201,162,39,.18)}
+  .badge{border:1px solid var(--line);color:var(--g1);background:linear-gradient(160deg,rgba(201,162,39,.16),rgba(3,3,3,.9));letter-spacing:.02em}
+  h1{font-weight:900;font-size:clamp(21px,4.2vw,32px);line-height:1.35;margin:6px 0 4px;
+     background:linear-gradient(180deg,#FFF0C4 0%,#F5D27A 42%,#C9A227 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+     text-shadow:0 0 26px rgba(201,162,39,.18)}
+  .lead{color:var(--muted)}
+  .panel{position:relative;background:linear-gradient(180deg,rgba(22,15,7,.92),rgba(4,3,2,.94));border:1px solid var(--line);border-radius:16px;
+     padding:18px 16px;box-shadow:0 0 0 1px rgba(201,162,39,.08) inset,0 0 34px rgba(201,162,39,.10),0 10px 30px rgba(0,0,0,.6);
+     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cg fill='none' stroke='%23C9A227' stroke-width='1.1'%3E%3Cpath d='M2 18V8a6 6 0 0 1 6-6h10'/%3E%3Cpath d='M2 27V10a8 8 0 0 1 8-8h15' stroke='%23F5D27A' stroke-opacity='.4' stroke-width='.8'/%3E%3C/g%3E%3Ccircle cx='6.5' cy='6.5' r='1.7' fill='%23F5D27A'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cg fill='none' stroke='%23C9A227' stroke-width='1.1'%3E%3Cpath d='M42 18V8a6 6 0 0 0-6-6H26'/%3E%3Cpath d='M42 27V10a8 8 0 0 0-8-8H19' stroke='%23F5D27A' stroke-opacity='.4' stroke-width='.8'/%3E%3C/g%3E%3Ccircle cx='37.5' cy='6.5' r='1.7' fill='%23F5D27A'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cg fill='none' stroke='%23C9A227' stroke-width='1.1'%3E%3Cpath d='M2 26v10a6 6 0 0 0 6 6h10'/%3E%3Cpath d='M2 17v17a8 8 0 0 0 8 8h15' stroke='%23F5D27A' stroke-opacity='.4' stroke-width='.8'/%3E%3C/g%3E%3Ccircle cx='6.5' cy='37.5' r='1.7' fill='%23F5D27A'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cg fill='none' stroke='%23C9A227' stroke-width='1.1'%3E%3Cpath d='M42 26v10a6 6 0 0 1-6 6H26'/%3E%3Cpath d='M42 17v17a8 8 0 0 1-8 8H19' stroke='%23F5D27A' stroke-opacity='.4' stroke-width='.8'/%3E%3C/g%3E%3Ccircle cx='37.5' cy='37.5' r='1.7' fill='%23F5D27A'/%3E%3C/svg%3E"),linear-gradient(180deg,rgba(22,15,7,.92),rgba(4,3,2,.94));
+     background-repeat:no-repeat;background-position:top left,top right,bottom left,bottom right,center;background-size:44px 44px,44px 44px,44px 44px,44px 44px,cover}
+  .panel h2{font-weight:900;font-size:19px;margin:0 0 6px;letter-spacing:.01em;
+     background:linear-gradient(180deg,#FFF0C4,#F5D27A 55%,#C9A227);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .panel h2::after{content:'';display:block;width:132px;height:14px;margin-top:6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='14' viewBox='0 0 132 14'%3E%3Cg stroke='%23C9A227' stroke-width='1' fill='none'%3E%3Cpath d='M2 7h46M84 7h46'/%3E%3C/g%3E%3Cpath d='M66 2l4.5 5-4.5 5-4.5-5z' fill='%23F5D27A'/%3E%3Ccircle cx='56' cy='7' r='1.7' fill='%23C9A227'/%3E%3Ccircle cx='76' cy='7' r='1.7' fill='%23C9A227'/%3E%3C/svg%3E") no-repeat center/contain}
+  .panel h3{font-weight:700;font-size:14.5px;color:var(--g1);margin:0 0 8px}
+  .sub{position:relative;background:linear-gradient(180deg,rgba(30,20,9,.75),rgba(6,4,2,.85));border:1px solid var(--soft);border-radius:12px;padding:13px;box-shadow:0 0 0 1px rgba(201,162,39,.05) inset;
+     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Cpath d='M1 12V6a5 5 0 0 1 5-5h6' fill='none' stroke='%23C9A227' stroke-opacity='.75' stroke-width='1'/%3E%3Ccircle cx='4.5' cy='4.5' r='1.2' fill='%23F5D27A' fill-opacity='.8'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Cpath d='M29 12V6a5 5 0 0 0-5-5h-6' fill='none' stroke='%23C9A227' stroke-opacity='.75' stroke-width='1'/%3E%3Ccircle cx='25.5' cy='4.5' r='1.2' fill='%23F5D27A' fill-opacity='.8'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Cpath d='M1 18v6a5 5 0 0 0 5 5h6' fill='none' stroke='%23C9A227' stroke-opacity='.75' stroke-width='1'/%3E%3Ccircle cx='4.5' cy='25.5' r='1.2' fill='%23F5D27A' fill-opacity='.8'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Cpath d='M29 18v6a5 5 0 0 1-5 5h-6' fill='none' stroke='%23C9A227' stroke-opacity='.75' stroke-width='1'/%3E%3Ccircle cx='25.5' cy='25.5' r='1.2' fill='%23F5D27A' fill-opacity='.8'/%3E%3C/svg%3E"),linear-gradient(180deg,rgba(30,20,9,.75),rgba(6,4,2,.85));
+     background-repeat:no-repeat;background-position:top left,top right,bottom left,bottom right,center;background-size:30px 30px,30px 30px,30px 30px,30px 30px,cover}
+  .metrics .metric{border:1px solid var(--soft);background:radial-gradient(120% 120% at 50% 0%,rgba(201,162,39,.12),rgba(6,4,2,.9));border-radius:12px}
+  .metric span{color:var(--muted)}
+  .metric strong{font-weight:900;background:linear-gradient(180deg,#FFF0C4,#F5D27A 50%,#C9A227);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub .field{flex:0 0 auto}
+  .metric span{color:#C9B58B;letter-spacing:.01em}
+  .metrics .metric.wide{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;gap:14px;padding:14px 18px}
+  .metrics .metric.wide strong{font-size:30px}
+  .list li{background:transparent;border:0;border-bottom:1px solid var(--soft);border-radius:0;padding:12px 4px}
+  .list li:last-child{border-bottom:0}
+  .list .meta{color:var(--muted)}
+  .pill{border:1px solid var(--line);color:var(--g1);background:rgba(201,162,39,.07)}
+  .pill.ok{border-color:rgba(180,215,150,.45);color:#CFE3B4;background:rgba(120,160,90,.10)}
+  .pill.bad{border-color:rgba(226,160,138,.45);color:#EFC0AE;background:rgba(160,90,70,.10)}
+  .pill.wait{border-color:var(--line);color:var(--g1);background:rgba(201,162,39,.12)}
+  .btn{border:1px solid var(--line);background:linear-gradient(180deg,rgba(30,20,9,.9),rgba(8,6,3,.95));color:var(--g1)}
+  .btn:hover{border-color:var(--g1);box-shadow:0 0 18px rgba(201,162,39,.20)}
+  .btn.primary{border:1px solid #F8E3A8;background:linear-gradient(180deg,#F7DC93,#E5BE62 45%,#C9A227);color:#1b1206;font-weight:900;
+     box-shadow:0 0 22px rgba(201,162,39,.28),0 0 0 1px rgba(255,255,255,.12) inset}
+  .btn.ghost{background:transparent;border-color:var(--soft);color:var(--muted)}
+  input,select{border:1px solid var(--line);background:#070503;color:var(--ink);border-radius:10px;box-shadow:0 0 0 1px rgba(201,162,39,.05) inset}
+  input:focus,select:focus{outline:none;border-color:var(--g1);box-shadow:0 0 0 1px rgba(245,210,122,.35),0 0 20px rgba(201,162,39,.22)}
+  .field span{color:var(--muted)}
+  .seg{border:1px solid var(--line);border-radius:999px;background:#070503}
+  .seg button{background:transparent;color:var(--muted)}
+  .seg button.on{background:linear-gradient(180deg,#F7DC93,#E5BE62 45%,#C9A227);color:#1b1206;font-weight:900}
+  .tabs{border-bottom:1px solid var(--soft);padding-bottom:10px}
+  .tabs button{border:1px solid var(--line);background:rgba(201,162,39,.05);color:var(--g1);border-radius:999px}
+  .tabs button.on{border-color:#F8E3A8;background:linear-gradient(180deg,#F7DC93,#E5BE62 45%,#C9A227);color:#1b1206;font-weight:900;box-shadow:0 0 20px rgba(201,162,39,.25)}
+  .empty{border:1px dashed var(--line);color:var(--muted);background:rgba(201,162,39,.04)}
+  .small{color:var(--muted)}
+  .note{color:var(--g1)}
+  footer.foot{color:#8d7f68;border-top:1px solid var(--soft);padding-top:12px}
+  .toast{background:linear-gradient(180deg,rgba(30,20,9,.98),rgba(6,4,2,.98));border:1px solid var(--g1);color:var(--g1);box-shadow:0 0 30px rgba(201,162,39,.28)}
+
+  @media (max-width:679px){
+    .wrap{padding:10px 12px 40px}
+    header.top{padding-bottom:8px}
+    h1{font-size:18.5px;margin:2px 0 6px}
+    .lead{font-size:12.5px;line-height:1.65;margin:0 0 10px}
+    .panel{padding:14px 12px;border-radius:14px;background-size:34px 34px,34px 34px,34px 34px,34px 34px,cover}
+    .panel h2{font-size:17px}
+    .panel h2::after{width:104px;height:12px}
+    .controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+    .controls .field{flex:1 1 auto;min-width:0}
+    .seg button{padding:10px 12px;font-size:12.5px}
+    .metrics{grid-template-columns:1fr 1fr}
+    .metric{padding:12px}
+    .metric strong{font-size:23px}
+    .tabs{margin:0 0 10px;padding-bottom:8px}
+    .tabs button{padding:9px 13px;font-size:12.5px}
+    .btn{padding:10px 14px;font-size:13.5px}
+  }
+</style>
+</head>
+<body class="ref-layout">
+<main class="ref-main">
+  <div id="home">
+    <nav class="m-nav m-top" aria-label="التنقل الرئيسي">
+      <span class="m-brand"><b>W</b>WISAL</span>
+      <button type="button" class="m-btn" data-go="home" aria-label="الرئيسية"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 10.6 12 3l9 7.6V21h-6.2v-6.2H9.2V21H3z"/></svg></button><button type="button" class="m-btn" data-go="people" aria-label="الأدوات"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7.4" height="7.4" rx="1.6"/><rect x="13.6" y="3" width="7.4" height="7.4" rx="1.6"/><rect x="3" y="13.6" width="7.4" height="7.4" rx="1.6"/><rect x="13.6" y="13.6" width="7.4" height="7.4" rx="1.6"/></svg></button><button type="button" class="m-btn" data-soon="1" aria-label="المكتبة"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.2A2.2 2.2 0 0 1 6.2 3H11v18H6.2A2.2 2.2 0 0 0 4 23z"/><path d="M20 5.2A2.2 2.2 0 0 0 17.8 3H13v18h4.8A2.2 2.2 0 0 1 20 23z"/></svg></button><button type="button" class="m-btn" data-soon="1" aria-label="المساعد"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5 14.3 9 21 11.3 14.3 13.6 12 20.1 9.7 13.6 3 11.3 9.7 9z"/></svg></button><button type="button" class="m-btn" data-go="dash" aria-label="الملف الشخصي"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4.2 21c.6-4 3.9-6.2 7.8-6.2S19.2 17 19.8 21"/></svg></button>
+    </nav>
+    <section class="pixel-surface" aria-label="WISAL HR">
+     <div class="pixel-stage">
+      <picture>
+        <source media="(max-width:679px)" srcset="pixel-phone.webp">
+        <img class="pixel-image" src="pixel-desktop.webp" width="719" height="776" alt="وصال HR">
+      </picture>
+      <button type="button" class="pixel-hit pixel-nav-home" data-go="home" aria-label="الرئيسية"><span class="sr-only">الرئيسية</span></button>
+      <button type="button" class="pixel-hit pixel-nav-tools" data-go="people" aria-label="الأدوات"><span class="sr-only">الأدوات</span></button>
+      <button type="button" class="pixel-hit pixel-nav-library" data-soon="1" aria-label="المكتبة"><span class="sr-only">المكتبة</span></button>
+      <button type="button" class="pixel-hit pixel-nav-assistant" data-soon="1" aria-label="المساعد"><span class="sr-only">المساعد</span></button>
+      <button type="button" class="pixel-hit pixel-nav-profile" data-go="dash" aria-label="الملف الشخصي"><span class="sr-only">الملف الشخصي</span></button>
+      <button type="button" class="pixel-hit pixel-profile-icon" data-go="dash" aria-label="الملف الشخصي"><span class="sr-only">الملف الشخصي</span></button>
+      <button type="button" class="pixel-hit pixel-ai-mic" data-soon="1" aria-label="الميكروفون"><span class="sr-only">الميكروفون</span></button>
+      <button type="button" class="pixel-hit pixel-ai-search" data-soon="1" aria-label="اسأل وصال"><span class="sr-only">اسأل وصال</span></button>
+      <button type="button" class="pixel-hit pixel-ai-send" data-soon="1" aria-label="إرسال"><span class="sr-only">إرسال</span></button>
+      <button type="button" class="pixel-hit pixel-ai-professional" data-soon="1" aria-label="كتابة احترافية"><span class="sr-only">كتابة احترافية</span></button>
+      <button type="button" class="pixel-hit pixel-ai-ideas" data-soon="1" aria-label="أفكار إبداعية"><span class="sr-only">أفكار إبداعية</span></button>
+      <button type="button" class="pixel-hit pixel-ai-translate" data-soon="1" aria-label="ترجمة"><span class="sr-only">ترجمة</span></button>
+      <button type="button" class="pixel-hit pixel-ai-summarize" data-soon="1" aria-label="تلخيص"><span class="sr-only">تلخيص</span></button>
+      <button type="button" class="pixel-hit pixel-card-team" data-go="people" aria-label="إدارة الموظفين"><span class="sr-only">إدارة الموظفين</span></button>
+      <button type="button" class="pixel-hit pixel-card-time" data-go="time" aria-label="الحضور والانصراف"><span class="sr-only">الحضور والانصراف</span></button>
+      <button type="button" class="pixel-hit pixel-card-money" data-go="pay" aria-label="الرواتب"><span class="sr-only">الرواتب</span></button>
+      <button type="button" class="pixel-hit pixel-card-leave" data-go="leave" aria-label="الإجازات"><span class="sr-only">الإجازات</span></button>
+      <button type="button" class="pixel-hit pixel-card-hiring" data-soon="1" aria-label="التوظيف"><span class="sr-only">التوظيف</span></button>
+      <button type="button" class="pixel-hit pixel-card-growth" data-soon="1" aria-label="تقييم الأداء"><span class="sr-only">تقييم الأداء</span></button>
+      <button type="button" class="pixel-hit pixel-card-training" data-soon="1" aria-label="التدريب والتطوير"><span class="sr-only">التدريب والتطوير</span></button>
+      <button type="button" class="pixel-hit pixel-card-doc" data-soon="1" aria-label="المستندات والعقود"><span class="sr-only">المستندات والعقود</span></button>
+      <button type="button" class="pixel-hit pixel-card-chart" data-soon="1" aria-label="التقارير"><span class="sr-only">التقارير</span></button>
+      <button type="button" class="pixel-hit pixel-card-bot" data-soon="1" aria-label="مساعد HR"><span class="sr-only">مساعد HR</span></button>
+      <button type="button" class="pixel-hit pixel-card-folder" data-go="people" aria-label="ملفات الموظفين"><span class="sr-only">ملفات الموظفين</span></button>
+      <button type="button" class="pixel-hit pixel-card-shield" data-go="dash" aria-label="لوحة التحكم"><span class="sr-only">لوحة التحكم</span></button>
+      <button type="button" class="pixel-hit pixel-dock-0" data-go="home" aria-label="الرئيسية"><span class="sr-only">الرئيسية</span></button>
+      <button type="button" class="pixel-hit pixel-dock-1" data-soon="1" aria-label="المحادثة"><span class="sr-only">المحادثة</span></button>
+      <button type="button" class="pixel-hit pixel-dock-2" data-soon="1" aria-label="المكتبة"><span class="sr-only">المكتبة</span></button>
+      <button type="button" class="pixel-hit pixel-dock-3" data-soon="1" aria-label="الإشعارات"><span class="sr-only">الإشعارات</span></button>
+      <button type="button" class="pixel-hit pixel-dock-4" data-soon="1" aria-label="المساعدة"><span class="sr-only">المساعدة</span></button>
+     </div>
+    </section>
+    <nav class="m-nav m-dock" aria-label="التنقل السفلي">
+      <button type="button" class="m-btn" data-go="home" aria-label="الرئيسية"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 10.6 12 3l9 7.6V21h-6.2v-6.2H9.2V21H3z"/></svg><span>الرئيسية</span></button><button type="button" class="m-btn" data-soon="1" aria-label="المحادثة"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4.8h16v11.4H9.6L4 20.6z"/></svg><span>المحادثة</span></button><button type="button" class="m-btn" data-soon="1" aria-label="المكتبة"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.2A2.2 2.2 0 0 1 6.2 3H11v18H6.2A2.2 2.2 0 0 0 4 23z"/><path d="M20 5.2A2.2 2.2 0 0 0 17.8 3H13v18h4.8A2.2 2.2 0 0 1 20 23z"/></svg><span>المكتبة</span></button><button type="button" class="m-btn" data-soon="1" aria-label="الإشعارات"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.2a5.2 5.2 0 0 0-5.2 5.2v4.1L4.6 16h14.8l-2.2-3.5V8.4A5.2 5.2 0 0 0 12 3.2z"/><path d="M9.8 18.4a2.2 2.2 0 0 0 4.4 0"/></svg><span>الإشعارات</span></button><button type="button" class="m-btn" data-soon="1" aria-label="المساعدة"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.6"/><path d="M9.4 9.6a2.6 2.6 0 1 1 3.7 2.4c-.8.4-1.1 1-1.1 1.8"/><circle cx="12" cy="17" r="1"/></svg><span>المساعدة</span></button>
+    </nav>
+    <p class="trialNote" id="homeNote">نسخة تجريبية — اضغط أي زر في الصورة، والبيانات تتحفظ في متصفحك أنت فقط.</p>
+  </div>
+
+  <div id="app" class="wrap" hidden>
+    <header class="top">
+      <div class="brand"><span class="mark">W</span><span>WISAL HR</span></div>
+      <span class="badge" id="badge">نسخة تجريبية</span>
+    </header>
+    <div class="row" style="margin-bottom:10px">
+      <button type="button" class="btn ghost" id="backBtn">↩ الرئيسية</button>
+    </div>
+    <h1 id="h1">وصال HR — تجربة تفاعلية</h1>
+    <p class="lead" id="lead"></p>
+    <section class="panel">
+      <div class="controls">
+        <div class="field" style="flex:0 0 auto">
+          <span id="lblLang">اللغة</span>
+          <div class="seg" role="group" aria-label="language">
+            <button type="button" data-lang="ar" id="langAr">العربية</button>
+            <button type="button" data-lang="en" id="langEn">English</button>
+          </div>
+        </div>
+        <label class="field"><span id="lblRole">الدور (محاكاة للواجهة)</span><select id="role"></select></label>
+      </div>
+      <p class="small" id="capNote" style="margin-top:10px"></p>
+    </section>
+    <nav class="tabs" id="tabs" aria-label="sections"></nav>
+    <div id="view"></div>
+    <div class="row" style="margin-top:6px">
+      <button type="button" class="btn ghost" id="reset"></button>
+      <span class="note" id="note" role="status"></span>
+    </div>
+    <footer class="foot" id="foot"></footer>
+  </div>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(function(){
+  'use strict';
+  var KEY='wisal-demo.v2';
+  var T={
+    ar:{title:'وصال HR — تجربة تفاعلية',badge:'نسخة تجريبية',back:'↩ الرئيسية',
+      lead:'جرّب النظام بنفسك: أضف فرعًا وقسمًا وموظفًا، سجّل حضورًا، اطلب إجازة، وشاهد الأرقام تتغير. لا يوجد خادم ولا حساب ولا بيانات حقيقية، والبداية فارغة تمامًا.',
+      lang:'اللغة',role:'الدور (محاكاة للواجهة)',cap:'الصلاحيات محاكاة على الواجهة فقط، وليست حماية حقيقية.',
+      tabs:{dash:'لوحة التحكم',people:'الموظفون',time:'الحضور',leave:'الإجازات',pay:'الرواتب'},
+      start:'ابدأ بإضافة فرع ثم قسم، وبعدها أضف أول موظف.',
+      total:'إجمالي الموظفين',active:'النشطون',present:'حضور اليوم',late:'تأخر اليوم',absent:'لم يسجل اليوم',pending:'إجازات معلقة',net:'صافي مسودة الرواتب',
+      payrollHidden:'الرواتب لا تظهر لهذا الدور.',empty:'لا توجد بيانات بعد.',
+      branch:'الفرع',dept:'القسم',addBranch:'إضافة فرع',addDept:'إضافة قسم',name:'الاسم',position:'المسمى',contract:'نوع العقد',salary:'الراتب الأساسي',addEmployee:'إضافة موظف',employees:'الموظفون',
+      no:'رقم الموظف',activeState:'نشط',who:'الموظف',checkIn:'تسجيل حضور',checkOut:'تسجيل انصراف',timeNote:'الوقت من جهازك، والوردية الافتراضية ٩:٠٠ صباحًا بسماح ١٠ دقائق.',startTime:'البداية',endTime:'النهاية',lateMin:'دقائق تأخير',
+      kind:'نوع الإجازة',from:'من',to:'إلى',request:'تقديم الطلب',approve:'موافقة',reject:'رفض',pendingS:'معلقة',approved:'مقبولة',rejected:'مرفوضة',leaveNote:'الرصيد غير محسوب في هذه التجربة؛ الطلب يُسجّل ويُعتمد فقط.',leaves:'الطلبات',
+      payNote:'أرقام توضيحية من بياناتك أنت. لا ضرائب ولا تأمينات ولا صرف فعلي.',save:'حفظ الراتب',netShort:'الصافي',
+      reset:'مسح كل بيانات التجربة',resetDone:'تم مسح البيانات.',need:'أكمل الحقول المطلوبة أولًا.',saved:'تم الحفظ في هذا المتصفح.',denied:'هذا الدور لا يملك هذه الصلاحية في المحاكاة.',added:'تمت الإضافة.',decided:'تم تسجيل القرار.',soon:'الشاشة دي مش ضمن النسخة التجريبية.',
+      foot:'نسخة تجريبية للعرض فقط: البيانات محفوظة في متصفحك أنت (localStorage)، وتُمسح بمسح بيانات الموقع، ولا تُرسل لأي خادم. النظام الكامل يعمل على Node.js وPostgreSQL في نسخة منفصلة.',
+      contracts:{permanent:'دائم',fixed:'محدد المدة',part_time:'دوام جزئي',contractor:'متعاقد',internship:'تدريب'},
+      kinds:{annual:'سنوية',sick:'مرضية',emergency:'طارئة',unpaid:'بدون راتب'},
+      roles:{super_admin:'مدير النظام',hr_manager:'مدير الموارد البشرية',department_manager:'مدير إدارة',accountant:'محاسب',attendance_officer:'مسؤول حضور',employee:'موظف'}},
+    en:{title:'WISAL HR — interactive trial',badge:'Trial build',back:'↩ Home',
+      lead:'Try it yourself: add a branch, a department and an employee, record attendance, request leave, and watch the numbers change. No server, no account, no real data, and it starts completely empty.',
+      lang:'Language',role:'Role (interface simulation)',cap:'Permissions are a front-end simulation, not real security.',
+      tabs:{dash:'Dashboard',people:'Employees',time:'Attendance',leave:'Leave',pay:'Payroll'},
+      start:'Start by adding a branch and a department, then add your first employee.',
+      total:'Total employees',active:'Active',present:'Present today',late:'Late today',absent:'Not checked in',pending:'Pending leave',net:'Draft payroll net',
+      payrollHidden:'Payroll is hidden for this role.',empty:'No data yet.',
+      branch:'Branch',dept:'Department',addBranch:'Add branch',addDept:'Add department',name:'Name',position:'Job title',contract:'Contract',salary:'Base salary',addEmployee:'Add employee',employees:'Employees',
+      no:'Employee no.',activeState:'Active',who:'Employee',checkIn:'Check in',checkOut:'Check out',timeNote:'Time comes from your device; the default shift is 09:00 with a 10 minute grace.',startTime:'Start',endTime:'End',lateMin:'Minutes late',
+      kind:'Leave type',from:'From',to:'To',request:'Submit request',approve:'Approve',reject:'Reject',pendingS:'Pending',approved:'Approved',rejected:'Rejected',leaveNote:'Balances are not calculated in this trial; the request is recorded and decided only.',leaves:'Requests',
+      payNote:'Illustrative figures from your own entries. No tax, insurance or payment.',save:'Save salary',netShort:'Net',
+      reset:'Clear all trial data',resetDone:'Trial data cleared.',need:'Fill the required fields first.',saved:'Saved in this browser.',denied:'This role does not have that permission in the simulation.',added:'Added.',decided:'Decision recorded.',soon:'This screen is not part of the current trial.',
+      foot:'Trial for viewing only: data stays in your browser (localStorage), clears with site data, and is never sent to a server. The full system runs on Node.js and PostgreSQL in a separate build.',
+      contracts:{permanent:'Permanent',fixed:'Fixed-term',part_time:'Part-time',contractor:'Contractor',internship:'Internship'},
+      kinds:{annual:'Annual',sick:'Sick',emergency:'Emergency',unpaid:'Unpaid'},
+      roles:{super_admin:'Super Admin',hr_manager:'HR Manager',department_manager:'Department Manager',accountant:'Accountant',attendance_officer:'Attendance Officer',employee:'Employee'}}
+  };
+  var CAPS={super_admin:{people:1,time:1,leave:1,approve:1,pay:1},hr_manager:{people:1,time:1,leave:1,approve:1,pay:0},department_manager:{people:0,time:1,leave:1,approve:1,pay:0},accountant:{people:0,time:0,leave:0,approve:0,pay:1},attendance_officer:{people:0,time:1,leave:0,approve:0,pay:0},employee:{people:0,time:1,leave:1,approve:0,pay:0}};
+  var blank={lang:'ar',role:'super_admin',tab:'dash',branches:[],departments:[],employees:[],punches:[],leaves:[],seq:0};
+  var db=load(), t=T[db.lang];
+
+  function clone(o){return JSON.parse(JSON.stringify(o));}
+  function load(){try{var raw=localStorage.getItem(KEY);if(!raw)return clone(blank);return Object.assign(clone(blank),JSON.parse(raw));}catch(e){return clone(blank);}}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(db));}catch(e){}}
+  function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+  function clock(){var d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
+  function lateMin(s){var p=s.split(':').map(Number);return Math.max(0,p[0]*60+p[1]-(9*60+10));}
+  function n(x){return Number(x||0).toLocaleString(db.lang==='ar'?'ar-EG':'en-US');}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function say(m){var el=document.getElementById('note');el.textContent=m;clearTimeout(say._t);say._t=setTimeout(function(){el.textContent='';},4000);}
+  function toast(m){var el=document.getElementById('toast');el.textContent=m;el.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(function(){el.classList.remove('on');},2600);}
+  function can(k){return !!CAPS[db.role][k];}
+  function nameOf(id){var e=db.employees.filter(function(x){return x.id===id;})[0];return e?e.name:'—';}
+
+  function showHome(){
+    document.getElementById('app').hidden=true;
+    document.getElementById('home').hidden=false;
+    window.scrollTo(0,0);
+  }
+  function showApp(tab){
+    if(tab)db.tab=tab;
+    document.getElementById('home').hidden=true;
+    document.getElementById('app').hidden=false;
+    render();
+    window.scrollTo(0,0);
+  }
+
+  function render(){
+    t=T[db.lang];
+    document.documentElement.lang=db.lang;
+    document.documentElement.dir=db.lang==='ar'?'rtl':'ltr';
+    document.title=t.title;
+    document.getElementById('h1').textContent=t.title;
+    document.getElementById('lead').textContent=t.lead;
+    document.getElementById('badge').textContent=t.badge;
+    document.getElementById('backBtn').textContent=t.back;
+    document.getElementById('lblLang').textContent=t.lang;
+    document.getElementById('lblRole').textContent=t.role;
+    document.getElementById('capNote').textContent=t.cap;
+    document.getElementById('foot').textContent=t.foot;
+    document.getElementById('reset').textContent=t.reset;
+    document.getElementById('langAr').className=db.lang==='ar'?'on':'';
+    document.getElementById('langEn').className=db.lang==='en'?'on':'';
+    document.getElementById('role').innerHTML=Object.keys(CAPS).map(function(r){return '<option value="'+r+'"'+(db.role===r?' selected':'')+'>'+esc(t.roles[r])+'</option>';}).join('');
+    var tabs=[['dash',t.tabs.dash,1],['people',t.tabs.people,can('people')],['time',t.tabs.time,can('time')],['leave',t.tabs.leave,can('leave')],['pay',t.tabs.pay,can('pay')]].filter(function(x){return x[2];});
+    if(!tabs.some(function(x){return x[0]===db.tab;}))db.tab=tabs[0][0];
+    document.getElementById('tabs').innerHTML=tabs.map(function(x){return '<button type="button" data-tab="'+x[0]+'" class="'+(db.tab===x[0]?'on':'')+'">'+esc(x[1])+'</button>';}).join('');
+    var v=document.getElementById('view');
+    v.innerHTML=db.tab==='dash'?viewDash():db.tab==='people'?viewPeople():db.tab==='time'?viewTime():db.tab==='leave'?viewLeave():viewPay();
+    save();
+  }
+
+  function metrics(){
+    var day=today(),punches=db.punches.filter(function(p){return p.day===day;});
+    var active=db.employees.filter(function(e){return e.active;}).length;
+    return {total:db.employees.length,active:active,present:punches.length,late:punches.filter(function(p){return lateMin(p.start)>0;}).length,
+      absent:Math.max(0,active-punches.length),pending:db.leaves.filter(function(l){return l.state==='pending';}).length,
+      net:db.employees.reduce(function(s,e){return s+Number(e.salary||0);},0)};
+  }
+  function viewDash(){
+    var m=metrics(),out='<section class="panel"><h2>'+esc(t.tabs.dash)+'</h2>';
+    if(!db.employees.length)out+='<p class="empty">'+esc(t.start)+'</p>';
+    var cards=[[t.total,m.total],[t.active,m.active],[t.present,m.present],[t.late,m.late],[t.absent,m.absent],[t.pending,m.pending]];
+    if(can('pay'))cards.push([t.net,n(m.net)]);
+    out+='<div class="metrics">'+cards.map(function(c,i){return '<div class="metric'+(i===6?' wide':'')+'"><span>'+esc(c[0])+'</span><strong>'+esc(c[1])+'</strong></div>';}).join('')+'</div>';
+    if(!can('pay'))out+='<p class="small" style="margin-top:10px">'+esc(t.payrollHidden)+'</p>';
+    return out+'</section>';
+  }
+  function viewPeople(){
+    var opts=db.departments.length?db.departments.map(function(d){return '<option value="'+esc(d)+'">'+esc(d)+'</option>';}).join(''):'<option value="">—</option>';
+    var contracts=Object.keys(t.contracts).map(function(c){return '<option value="'+c+'">'+esc(t.contracts[c])+'</option>';}).join('');
+    var rows=db.employees.length?db.employees.map(function(e){
+      return '<li><span><strong>'+esc(e.name)+'</strong><br><span class="meta">'+esc(e.no)+' · '+esc(e.department)+' · '+esc(e.position)+'</span></span><span class="pill ok">'+esc(t.activeState)+'</span></li>';
+    }).join(''):'<li class="empty">'+esc(t.empty)+'</li>';
+    return '<section class="panel"><h2>'+esc(t.tabs.people)+'</h2><div class="grid">'+
+      '<div class="sub"><h3>'+esc(t.addBranch)+'</h3><label class="field"><span>'+esc(t.branch)+'</span><input id="fBranch" autocomplete="off"></label><button type="button" class="btn" data-act="addBranch">'+esc(t.addBranch)+'</button>'+
+      (db.branches.length?'<ul class="list">'+db.branches.map(function(b){return '<li>'+esc(b)+'</li>';}).join('')+'</ul>':'')+'</div>'+
+      '<div class="sub"><h3>'+esc(t.addDept)+'</h3><label class="field"><span>'+esc(t.dept)+'</span><input id="fDept" autocomplete="off"></label><button type="button" class="btn" data-act="addDept">'+esc(t.addDept)+'</button>'+
+      (db.departments.length?'<ul class="list">'+db.departments.map(function(d){return '<li>'+esc(d)+'</li>';}).join('')+'</ul>':'')+'</div></div>'+
+      '<div class="sub" style="margin-top:12px"><h3>'+esc(t.addEmployee)+'</h3><div class="grid">'+
+      '<label class="field"><span>'+esc(t.name)+'</span><input id="fName" autocomplete="off"></label>'+
+      '<label class="field"><span>'+esc(t.position)+'</span><input id="fPosition" autocomplete="off"></label>'+
+      '<label class="field"><span>'+esc(t.dept)+'</span><select id="fDeptPick">'+opts+'</select></label>'+
+      '<label class="field"><span>'+esc(t.contract)+'</span><select id="fContract">'+contracts+'</select></label>'+
+      (can('pay')?'<label class="field"><span>'+esc(t.salary)+'</span><input id="fSalary" type="number" min="0" inputmode="numeric"></label>':'')+
+      '</div><button type="button" class="btn primary" data-act="addEmployee">'+esc(t.addEmployee)+'</button></div>'+
+      '<h3 style="margin:16px 0 8px">'+esc(t.employees)+'</h3><ul class="list">'+rows+'</ul></section>';
+  }
+  function viewTime(){
+    if(!db.employees.length)return '<section class="panel"><h2>'+esc(t.tabs.time)+'</h2><p class="empty">'+esc(t.empty)+'</p></section>';
+    var day=today();
+    var cards=db.employees.map(function(e){
+      var p=db.punches.filter(function(x){return x.employeeId===e.id&&x.day===day;})[0];
+      var late=p&&lateMin(p.start)>0?'<p class="small" style="color:var(--bad)">'+esc(t.lateMin)+': '+lateMin(p.start)+'</p>':'';
+      return '<div class="sub"><h3>'+esc(e.name)+'</h3><p class="small">'+esc(e.department)+' · '+esc(e.position)+'</p>'+
+        '<p class="small">'+esc(t.startTime)+': '+(p?esc(p.start):'—')+' · '+esc(t.endTime)+': '+(p&&p.end?esc(p.end):'—')+'</p>'+late+
+        '<div class="row"><button type="button" class="btn primary" data-act="in" data-id="'+e.id+'">'+esc(t.checkIn)+'</button>'+
+        '<button type="button" class="btn" data-act="out" data-id="'+e.id+'">'+esc(t.checkOut)+'</button></div></div>';
+    }).join('');
+    return '<section class="panel"><h2>'+esc(t.tabs.time)+'</h2><p class="small" style="margin:0 0 10px">'+esc(t.timeNote)+'</p><div class="grid">'+cards+'</div></section>';
+  }
+  function viewLeave(){
+    if(!db.employees.length)return '<section class="panel"><h2>'+esc(t.tabs.leave)+'</h2><p class="empty">'+esc(t.empty)+'</p></section>';
+    var empOpts=db.employees.map(function(e){return '<option value="'+e.id+'">'+esc(e.no+' · '+e.name)+'</option>';}).join('');
+    var kindOpts=Object.keys(t.kinds).map(function(k){return '<option value="'+k+'">'+esc(t.kinds[k])+'</option>';}).join('');
+    var list=db.leaves.length?db.leaves.map(function(l){
+      var cls=l.state==='pending'?'wait':(l.state==='approved'?'ok':'bad');
+      var act=can('approve')&&l.state==='pending'?'<span class="row"><button type="button" class="btn" data-act="approve" data-id="'+l.id+'">'+esc(t.approve)+'</button><button type="button" class="btn ghost" data-act="reject" data-id="'+l.id+'">'+esc(t.reject)+'</button></span>':'';
+      return '<li><span><strong>'+esc(nameOf(l.employeeId))+'</strong><br><span class="meta">'+esc(t.kinds[l.kind]||l.kind)+' · '+esc(l.from)+' → '+esc(l.to)+'</span></span><span class="row"><span class="pill '+cls+'">'+esc(l.state==='pending'?t.pendingS:(l.state==='approved'?t.approved:t.rejected))+'</span>'+act+'</span></li>';
+    }).join(''):'<li class="empty">'+esc(t.empty)+'</li>';
+    return '<section class="panel"><h2>'+esc(t.tabs.leave)+'</h2><p class="small" style="margin:0 0 10px">'+esc(t.leaveNote)+'</p>'+
+      '<div class="sub"><div class="grid"><label class="field"><span>'+esc(t.who)+'</span><select id="fEmp">'+empOpts+'</select></label>'+
+      '<label class="field"><span>'+esc(t.kind)+'</span><select id="fKind">'+kindOpts+'</select></label>'+
+      '<label class="field"><span>'+esc(t.from)+'</span><input id="fFrom" type="date" value="'+today()+'"></label>'+
+      '<label class="field"><span>'+esc(t.to)+'</span><input id="fTo" type="date" value="'+today()+'"></label></div>'+
+      '<button type="button" class="btn primary" data-act="request">'+esc(t.request)+'</button></div>'+
+      '<h3 style="margin:16px 0 8px">'+esc(t.leaves)+'</h3><ul class="list">'+list+'</ul></section>';
+  }
+  function viewPay(){
+    if(!db.employees.length)return '<section class="panel"><h2>'+esc(t.tabs.pay)+'</h2><p class="empty">'+esc(t.empty)+'</p></section>';
+    var empOpts=db.employees.map(function(e){return '<option value="'+e.id+'">'+esc(e.no+' · '+e.name)+'</option>';}).join('');
+    var list=db.employees.map(function(e){return '<li><span>'+esc(e.no)+' · '+esc(e.name)+'</span><span>'+esc(t.netShort)+': <strong>'+n(e.salary)+'</strong></span></li>';}).join('');
+    return '<section class="panel"><h2>'+esc(t.tabs.pay)+'</h2><p class="small" style="margin:0 0 10px">'+esc(t.payNote)+'</p>'+
+      '<div class="sub"><div class="grid"><label class="field"><span>'+esc(t.who)+'</span><select id="fPayEmp">'+empOpts+'</select></label>'+
+      '<label class="field"><span>'+esc(t.salary)+'</span><input id="fPaySalary" type="number" min="0" inputmode="numeric"></label></div>'+
+      '<button type="button" class="btn primary" data-act="setSalary">'+esc(t.save)+'</button></div>'+
+      '<ul class="list" style="margin-top:12px">'+list+'</ul></section>';
+  }
+
+  function addBranch(){
+    var v=(document.getElementById('fBranch').value||'').trim();
+    if(!v)return say(t.need);
+    db.branches.push(v);say(t.added);render();
+  }
+  function addDept(){
+    var v=(document.getElementById('fDept').value||'').trim();
+    if(!v)return say(t.need);
+    db.departments.push(v);say(t.added);render();
+  }
+  function addEmployee(){
+    var name=(document.getElementById('fName').value||'').trim();
+    var position=(document.getElementById('fPosition').value||'').trim();
+    var dept=document.getElementById('fDeptPick').value;
+    var contract=document.getElementById('fContract').value;
+    var salaryEl=document.getElementById('fSalary');
+    if(!name||!position||!dept)return say(t.need);
+    db.seq++;
+    db.employees.push({id:'e'+db.seq,no:'EMP-'+String(db.employees.length+1).padStart(3,'0'),name:name,department:dept,position:position,contract:contract,salary:salaryEl?Number(salaryEl.value||0):0,active:true});
+    say(t.added);render();
+  }
+  function punch(id,action){
+    if(!can('time'))return say(t.denied);
+    var day=today(),p=db.punches.filter(function(x){return x.employeeId===id&&x.day===day;})[0];
+    if(action==='in'){if(p)return say(t.need);db.seq++;db.punches.push({id:'p'+db.seq,employeeId:id,day:day,start:clock(),end:null});}
+    else{if(!p||p.end)return say(t.need);p.end=clock();}
+    say(t.saved);render();
+  }
+  function request(){
+    if(!can('leave'))return say(t.denied);
+    var emp=document.getElementById('fEmp').value,kind=document.getElementById('fKind').value;
+    var from=document.getElementById('fFrom').value,to=document.getElementById('fTo').value;
+    if(!emp||!from||!to||to<from)return say(t.need);
+    db.seq++;db.leaves.push({id:'l'+db.seq,employeeId:emp,kind:kind,from:from,to:to,state:'pending'});
+    say(t.saved);render();
+  }
+  function decide(id,state){
+    if(!can('approve'))return say(t.denied);
+    var l=db.leaves.filter(function(x){return x.id===id;})[0];if(!l)return;
+    l.state=state;say(t.decided);render();
+  }
+  function setSalary(){
+    if(!can('pay'))return say(t.denied);
+    var id=document.getElementById('fPayEmp').value,val=Number(document.getElementById('fPaySalary').value||0);
+    var e=db.employees.filter(function(x){return x.id===id;})[0];if(!e)return say(t.need);
+    e.salary=val;say(t.saved);render();
+  }
+
+  document.addEventListener('click',function(ev){
+    var el=ev.target.closest('[data-go],[data-soon],[data-tab],[data-lang],[data-act]');
+    if(!el)return;
+    if(el.dataset.soon){toast(t.soon);return;}
+    if(el.dataset.go){var g=el.dataset.go;if(g==='home')showHome();else showApp(g);return;}
+    if(el.dataset.tab){db.tab=el.dataset.tab;render();return;}
+    if(el.dataset.lang){db.lang=el.dataset.lang;render();return;}
+    var act=el.dataset.act,id=el.dataset.id;
+    if(act==='addBranch')addBranch();
+    else if(act==='addDept')addDept();
+    else if(act==='addEmployee')addEmployee();
+    else if(act==='in')punch(id,'in');
+    else if(act==='out')punch(id,'out');
+    else if(act==='request')request();
+    else if(act==='approve')decide(id,'approved');
+    else if(act==='reject')decide(id,'rejected');
+    else if(act==='setSalary')setSalary();
+  });
+  document.getElementById('role').addEventListener('change',function(ev){db.role=ev.target.value;render();});
+  document.getElementById('backBtn').addEventListener('click',showHome);
+  document.getElementById('reset').addEventListener('click',function(){
+    var lang=db.lang;db=clone(blank);db.lang=lang;save();render();say(t.resetDone);
+  });
+  render();
+  showHome();
+})();
+</script>
+</body>
+</html>
