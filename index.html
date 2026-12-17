@@ -284,6 +284,7 @@ footer.foot{margin-top:16px;color:var(--muted);font-size:12.5px;line-height:1.8}
   function lateMin(s){var p=s.split(':').map(Number);return Math.max(0,p[0]*60+p[1]-(9*60+10));}
   function n(x){return Number(x||0).toLocaleString(db.lang==='ar'?'ar-EG':'en-US');}
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function dt(s){return '<bdi dir="ltr">'+esc(s)+'</bdi>';}
   function say(m){var el=document.getElementById('note');el.textContent=m;clearTimeout(say._t);say._t=setTimeout(function(){el.textContent='';},4000);}
   function toast(m){var el=document.getElementById('toast');el.textContent=m;el.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(function(){el.classList.remove('on');},2600);}
   function can(k){return !!CAPS[db.role][k];}
@@ -383,7 +384,7 @@ footer.foot{margin-top:16px;color:var(--muted);font-size:12.5px;line-height:1.8}
     var list=db.leaves.length?db.leaves.map(function(l){
       var cls=l.state==='pending'?'wait':(l.state==='approved'?'ok':'bad');
       var act=can('approve')&&l.state==='pending'?'<span class="row"><button type="button" class="btn" data-act="approve" data-id="'+l.id+'">'+esc(t.approve)+'</button><button type="button" class="btn ghost" data-act="reject" data-id="'+l.id+'">'+esc(t.reject)+'</button></span>':'';
-      return '<li><span><strong>'+esc(nameOf(l.employeeId))+'</strong><br><span class="meta">'+esc(t.kinds[l.kind]||l.kind)+' · '+esc(l.from)+' → '+esc(l.to)+'</span></span><span class="row"><span class="pill '+cls+'">'+esc(l.state==='pending'?t.pendingS:(l.state==='approved'?t.approved:t.rejected))+'</span>'+act+'</span></li>';
+      return '<li><span><strong>'+esc(nameOf(l.employeeId))+'</strong><br><span class="meta">'+esc(t.kinds[l.kind]||l.kind)+' · '+esc(t.from)+' '+dt(l.from)+' · '+esc(t.to)+' '+dt(l.to)+'</span></span><span class="row"><span class="pill '+cls+'">'+esc(l.state==='pending'?t.pendingS:(l.state==='approved'?t.approved:t.rejected))+'</span>'+act+'</span></li>';
     }).join(''):'<li class="empty">'+esc(t.empty)+'</li>';
     return '<section class="panel"><h2>'+esc(t.tabs.leave)+'</h2><p class="small" style="margin:0 0 10px">'+esc(t.leaveNote)+'</p>'+
       '<div class="sub"><div class="grid"><label class="field"><span>'+esc(t.who)+'</span><select id="fEmp">'+empOpts+'</select></label>'+
